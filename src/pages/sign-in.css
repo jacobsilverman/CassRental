@@ -1,0 +1,10 @@
+.form-page.sign-in { max-width: 400px; }
+.sign-in .button--outline { color: var(--ink); background: none; border: 1px solid #7f9094; margin-bottom: 0.75rem; }
+.sign-in .button--outline:enabled:hover { color: var(--ink); background: var(--wash); }
+.sign-in .divider { margin-block: 0.5rem 1rem; color: var(--muted); }
+.sign-in__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+
+.stays { display: grid; gap: 1rem; margin: 0 0 2.5rem; padding: 0; list-style: none; }
+.stays li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.form-page .stays p { margin: 0; text-align: left; }
+.account__sign-out { text-align: center; }

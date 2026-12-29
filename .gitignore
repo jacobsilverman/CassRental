@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# This project
+*.local
+*.local.json
+.DS_Store
+# Full-size originals; the site uses the compressed copies in public/images
+photo-originals/

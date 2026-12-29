@@ -1,0 +1,61 @@
+.schedule { --free: var(--paper); --pending: #f2c14e; --booked: #c8441b; --start: #1f7a3d; --end: #b3261e; }
+.schedule .intro { text-align: center; margin-bottom: 2rem; }
+.schedule > p, .schedule .intro p, .schedule [role='status'] p { margin-inline: auto; text-align: center; }
+
+.stay-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 0 0 2rem; padding: 0; border: 0; }
+.stay-picker legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stay-picker label { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.1rem; border: 1px solid #7f9094; border-radius: var(--radius); cursor: pointer; }
+.stay-picker label:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash); }
+.stay-picker input { accent-color: var(--accent); }
+
+.react-calendar { max-width: 860px; margin: 0 auto 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); }
+.react-calendar button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.react-calendar button:disabled { cursor: not-allowed; }
+.react-calendar__navigation { display: flex; margin-bottom: 0.5rem; }
+.react-calendar__navigation button { min-width: 44px; min-height: 44px; border-radius: var(--radius); }
+.react-calendar__navigation button:enabled:hover { background: var(--wash); }
+.react-calendar__navigation button:disabled { opacity: 0.35; }
+.react-calendar__navigation__label { font-weight: 700 !important; font-size: 1.15rem !important; }
+.react-calendar__month-view__weekdays { text-align: center; font-size: 0.85rem; color: var(--muted); }
+.react-calendar__month-view__weekdays abbr { text-decoration: none; }
+.react-calendar__month-view__weekdays__weekday { padding: 0.4rem 0; }
+.react-calendar .react-calendar__tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; padding: 0.25rem 0; border: 2px solid var(--paper); border-radius: var(--radius); }
+.react-calendar .react-calendar__tile:enabled:hover { background: var(--wash); }
+.react-calendar .react-calendar__tile:disabled { color: var(--muted); opacity: 0.55; }
+.react-calendar .react-calendar__tile--now { font-weight: 700; text-decoration: underline; }
+.day__label { font-size: 0.7rem; line-height: 1.2; }
+
+.react-calendar .react-calendar__tile.day--pending { color: #2b2005; background: var(--pending); opacity: 1; }
+.react-calendar .react-calendar__tile.day--booked { color: #fff; background: var(--booked); opacity: 1; }
+.react-calendar .react-calendar__tile.day--between { background: color-mix(in srgb, var(--start) 25%, var(--paper)); }
+.react-calendar .react-calendar__tile.day--start { color: #fff; background: var(--start); opacity: 1; }
+.react-calendar .react-calendar__tile.day--end { color: #fff; background: var(--end); opacity: 1; }
+
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 0 0 2.5rem; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 0.5rem; }
+.legend i { width: 18px; height: 18px; border: 1px solid #7f9094; border-radius: 4px; }
+.legend__free { background: var(--free); }
+.legend__pending { background: var(--pending); }
+.legend__booked { background: var(--booked); }
+
+.schedule .form { margin-inline: auto; }
+.schedule .form .button { width: 100%; }
+.schedule .form .error { margin: 0; }
+.schedule .form input:disabled { opacity: 0.5; }
+.notice { margin-top: 1.5rem; padding: 0.9rem 1.2rem; background: var(--wash); border-radius: var(--radius); }
+
+.confirm { width: min(500px, 100% - 2rem); padding: 1.75rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.confirm::backdrop { background: rgb(0 0 0 / 0.5); }
+.confirm h2 { text-align: center; }
+.confirm dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.35rem 1.25rem; margin: 0 0 1.25rem; }
+.confirm dt { color: var(--muted); }
+.confirm dd { margin: 0; overflow-wrap: anywhere; }
+.confirm__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.5rem; }
+
+@media (max-width: 600px) {
+  .react-calendar { padding: 0.4rem; }
+  .react-calendar .react-calendar__tile { min-height: 54px; border-width: 1px; }
+  .day__label { font-size: 0.6rem; }
+}
+
+.schedule .sign-in-prompt { margin-bottom: 1.5rem; color: var(--muted); }

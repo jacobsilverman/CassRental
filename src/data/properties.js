@@ -1,0 +1,68 @@
+// Both rentals live here. Pages, navigation and the booking form read from this list.
+//
+// To finish a listing:
+//   images:     add { src: '/images/main/web/name.webp', alt: '...' }; the first is the cover photo
+//   amenities:  add strings, e.g. 'Off-street parking'
+//   maxGuests:  a number; also caps the guest field on the calendar page
+//   airbnbUrl:  the listing's full Airbnb link
+export const properties = [
+  {
+    slug: 'main-house',
+    name: 'The Main House',
+    bedrooms: 3,
+    bathrooms: 2,
+    summary: 'Three bedrooms and two baths, with room for a family or a group.',
+    images: [
+      { src: '/images/main/web/main-house-01-living-room-1.webp', alt: 'Living room with a sectional sofa, two recliners and a vaulted ceiling, open to the kitchen' },
+      { src: '/images/main/web/main-house-02-living-room-2.webp', alt: 'Living room and dining table beside the front door' },
+      { src: '/images/main/web/main-house-03-living-room-3.webp', alt: 'Living room with a large sectional facing the TV' },
+      { src: '/images/main/web/main-house-04-living-room-4.webp', alt: 'Living room seating with the TV and kitchen counter behind' },
+      { src: '/images/main/web/main-house-05-dining-area.webp', alt: 'Round wooden dining table by a large shuttered window' },
+      { src: '/images/main/web/main-house-06-kitchen-1.webp', alt: 'Kitchen with granite counters, stainless stove and a high-top table' },
+      { src: '/images/main/web/main-house-07-kitchen-2.webp', alt: 'Kitchen with wood cabinets, white refrigerator and view to the living room' },
+      { src: '/images/main/web/main-house-08-breakfast-nook.webp', alt: 'Breakfast nook with a high-top table and stools' },
+      { src: '/images/main/web/main-house-09-laundry-room.webp', alt: 'Laundry room with a stacked washer and dryer' },
+      { src: '/images/main/web/main-house-10-twin-bedroom.webp', alt: 'Blue bedroom with two twin daybeds and a wall-mounted TV' },
+      { src: '/images/main/web/main-house-11-hall-bathroom.webp', alt: 'Bathroom with a double vanity and a tub with shower' },
+      { src: '/images/main/web/main-house-12-rose-bedroom-1.webp', alt: 'Rose-colored bedroom with an iron-frame bed' },
+      { src: '/images/main/web/main-house-13-yellow-bedroom-1.webp', alt: 'Yellow bedroom with a white bed and shuttered window' },
+      { src: '/images/main/web/main-house-14-yellow-bedroom-2.webp', alt: 'Yellow bedroom looking toward its attached bathroom' },
+      { src: '/images/main/web/main-house-15-ensuite-bathroom.webp', alt: 'Attached bathroom with a walk-in shower' },
+      { src: '/images/main/web/main-house-16-backyard.webp', alt: 'Backyard with green turf and a covered brick patio' },
+      { src: '/images/main/web/main-house-17-side-entrance-patio.webp', alt: 'Side door to the laundry room, next to a brick patio' },
+    ],
+    amenities: [],
+    maxGuests: null,
+    airbnbUrl: 'https://www.airbnb.com/rooms/1810336492352292259',
+  },
+  {
+    slug: 'adu',
+    name: 'The ADU',
+    bedrooms: 1,
+    bathrooms: 1,
+    summary: 'A one-bedroom, one-bath place of your own, sized for one or two.',
+    images: [
+      { src: '/images/adu/web/adu-01-living-room-1.webp', alt: 'Living room with a gray sectional sofa, large window and TV' },
+      { src: '/images/adu/web/adu-02-living-room-2.webp', alt: 'Living room with a light blue wall, looking toward the hallway' },
+      { src: '/images/adu/web/adu-03-living-room-3.webp', alt: 'Living room open to the kitchen, with an arched window' },
+      { src: '/images/adu/web/adu-04-living-room-4.webp', alt: 'Open living room and kitchen with a TV and counter seating' },
+      { src: '/images/adu/web/adu-05-kitchen-1.webp', alt: 'Kitchen with wood cabinets and three stools at the counter' },
+      { src: '/images/adu/web/adu-06-kitchen-2.webp', alt: 'Kitchen sink and stone counters beside a window' },
+      { src: '/images/adu/web/adu-07-bathroom.webp', alt: 'Bathroom with a stone-topped vanity and glass corner shower' },
+      { src: '/images/adu/web/adu-08-shower.webp', alt: 'Tiled shower with a wall niche' },
+      { src: '/images/adu/web/adu-09-bedroom-1.webp', alt: 'Bedroom with a patchwork quilt, nightstand and dresser' },
+      { src: '/images/adu/web/adu-10-bedroom-2.webp', alt: 'Bedroom with two windows and a double-door closet' },
+      { src: '/images/adu/web/adu-11-aerial-ocean.webp', alt: 'Aerial view of the neighborhood with the ocean a short distance away' },
+      { src: '/images/adu/web/adu-12-aerial-bay.webp', alt: 'Aerial view over Pacific Beach toward the bay and coastline' },
+      { src: '/images/adu/web/adu-13-exterior.webp', alt: 'Street view of the building, with the upstairs unit above the driveway' },
+    ],
+    amenities: [],
+    maxGuests: null,
+    airbnbUrl: 'https://www.airbnb.com/rooms/1846656716614234236',
+  },
+]
+
+export const getProperty = (slug) => properties.find((p) => p.slug === slug)
+
+export const roomSummary = ({ bedrooms, bathrooms }) =>
+  `${bedrooms} ${bedrooms === 1 ? 'bed' : 'beds'}, ${bathrooms} ${bathrooms === 1 ? 'bath' : 'baths'}`
