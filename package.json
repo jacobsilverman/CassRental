@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy": "npm run build && node -e \"require('fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
+    "deploy": "gh-pages -d dist --nojekyll --cname rentcass.com"
   },
   "dependencies": {
     "firebase": "^13.5.1",
@@ -22,6 +24,7 @@
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "gh-pages": "^6.3.0",
     "globals": "^17.15.1",
     "vite": "^8.4.6"
   }
