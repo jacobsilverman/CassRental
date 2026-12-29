@@ -3,7 +3,7 @@ import { connectAuthEmulator, getAuth } from 'firebase/auth'
 
 const { VITE_FIREBASE_API_KEY: apiKey, VITE_FIREBASE_APP_ID: appId, VITE_AUTH_EMULATOR_URL: emulator } = import.meta.env
 
-// Null until the Firebase values are set (see .env.example), so the rest of the site still works.
+// Null until the Firebase values are set (in .env.local), so the rest of the site still works.
 export const auth = apiKey
   ? getAuth(
       initializeApp({

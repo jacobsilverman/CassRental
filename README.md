@@ -31,11 +31,24 @@ npm install
 npm run dev      # http://localhost:5000
 ```
 
-Its README covers how bookings work, the settings, and going live. When building the live site, set `VITE_API_URL` to the server's address.
+Its README covers how bookings work, the settings, and going live.
+
+## Environments
+
+| | Local | Production |
+|---|---|---|
+| Start it | `npm run dev` | `npm run deploy` |
+| Website | http://localhost:5173 | https://rentcass.com |
+| Settings | `.env.local` | `.env.production` |
+| Booking server | http://localhost:5000 | Heroku |
+
+`npm run deploy` builds the site and publishes it to the `gh-pages` branch. Pushing to `main` does not update the live site.
+
+On a new computer, create `.env.local` with `VITE_API_URL=http://localhost:5000` and the Firebase values below. The live build also uses it for anything `.env.production` leaves out, such as the Firebase values. All `VITE_` values are visible to visitors, so never put passwords in any of these files.
 
 ## Sign-in
 
-Signing in is optional. Anyone can book by confirming their email; an account also lets guests see and cancel their stays. They can sign in with email and password, Google or a phone code (Firebase project `cassrental-c5e33`). Copy `.env.example` to `.env.local` and fill in the two `VITE_FIREBASE_` values, or print them with:
+Signing in is optional. Anyone can book by confirming their email; an account also lets guests see and cancel their stays. They can sign in with email and password, Google or a phone code (Firebase project `cassrental-c5e33`). Set `VITE_FIREBASE_API_KEY` and `VITE_FIREBASE_APP_ID` in `.env.local`. To print the values:
 
 ```
 npx -y firebase-tools@latest apps:sdkconfig WEB --project cassrental-c5e33
@@ -45,7 +58,7 @@ npx -y firebase-tools@latest apps:sdkconfig WEB --project cassrental-c5e33
 
 The map on the home and property pages pins the exact address, set by `mapLocation` in `src/data/site.js`. Change it to `'Pacific Beach, San Diego, CA'` to show only the neighborhood.
 
-The footer shows only the neighborhood. To show the street address there too, copy `.env.example` to `.env.local` and set `VITE_PUBLIC_ADDRESS`.
+The footer shows only the neighborhood. To show the street address there too, set `VITE_PUBLIC_ADDRESS` in `.env.local`.
 
 ## Deploying
 

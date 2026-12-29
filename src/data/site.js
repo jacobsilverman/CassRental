@@ -1,6 +1,6 @@
 // Site-wide text. Edit here rather than in the components.
 export const site = {
-  name: 'Cass Street Stays',
+  name: 'Rent Cass',
   area: 'Pacific Beach, San Diego',
   manager: {
     name: 'Jacob Silverman',

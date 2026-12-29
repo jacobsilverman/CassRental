@@ -1,7 +1,7 @@
-// The server in the CassRentalBackend project. Set VITE_API_URL to its public address before building the live site.
+// The server in the CassRentalBackend project. Its address is in .env.local and .env.production.
 import { auth } from '../lib/firebase.js'
 
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '')
+const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
 
 export async function request(path, { signedIn = false, ...options } = {}) {
   let response
