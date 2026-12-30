@@ -2,7 +2,8 @@
 //
 // To finish a listing:
 //   images:     add { src: '/images/main/web/name.webp', alt: '...' }; the first is the cover photo
-//   amenities:  add strings, e.g. 'Off-street parking'
+//   amenities:  groups of { name, detail }, where detail is optional; copy the main house's layout.
+//               icon is one of the names in components/Amenities.jsx
 //   maxGuests:  a number; also caps the guest field on the calendar page
 //   airbnbUrl:  the listing's full Airbnb link
 export const properties = [
@@ -31,7 +32,70 @@ export const properties = [
       { src: '/images/main/web/main-house-16-backyard.webp', alt: 'Backyard with green turf and a covered brick patio' },
       { src: '/images/main/web/main-house-17-side-entrance-patio.webp', alt: 'Side door to the laundry room, next to a brick patio' },
     ],
-    amenities: [],
+    amenities: [
+      {
+        group: 'Kitchen',
+        icon: 'kitchen',
+        items: [
+          { name: 'Full kitchen' },
+          { name: 'Refrigerator' },
+          { name: 'Stove', detail: 'Electric, 4 burners' },
+          { name: 'Dishwasher' },
+          { name: 'Coffee maker' },
+          { name: 'Cooking basics', detail: 'Pots and pans, oil, salt and pepper' },
+        ],
+      },
+      {
+        group: 'Bathroom',
+        icon: 'bathroom',
+        items: [
+          { name: 'Bathtub' },
+          { name: 'Hot water' },
+          { name: 'Hair dryer' },
+          { name: 'Essentials', detail: 'Towels, bed sheets, soap, shampoo and toilet paper' },
+        ],
+      },
+      {
+        group: 'Bedroom and laundry',
+        icon: 'bedroom',
+        items: [
+          { name: 'Bed linens' },
+          { name: 'Extra pillows and blankets' },
+          { name: 'Room-darkening shades' },
+          { name: 'Clothing storage' },
+          { name: 'Hangers' },
+          { name: 'Washer/Dryer', detail: 'In unit' },
+          { name: 'Iron' },
+        ],
+      },
+      {
+        group: 'Comfort and leisure',
+        icon: 'comfort',
+        items: [
+          { name: 'Beach access' },
+          { name: 'Wifi' },
+          { name: 'TV' },
+          { name: 'Air conditioning' },
+          { name: 'Heating' },
+        ],
+      },
+      {
+        group: 'Parking and workspace',
+        icon: 'parking',
+        items: [
+          { name: 'Free parking on premises' },
+          { name: 'Dedicated workspace', detail: 'Desk or table with a power source' },
+        ],
+      },
+      {
+        group: 'Safety',
+        icon: 'safety',
+        items: [
+          { name: 'Smoke alarm' },
+          { name: 'Carbon monoxide alarm' },
+        ],
+      },
+    ],
     maxGuests: null,
     airbnbUrl: 'https://www.airbnb.com/rooms/1810336492352292259',
   },
@@ -56,7 +120,64 @@ export const properties = [
       { src: '/images/adu/web/adu-12-aerial-bay.webp', alt: 'Aerial view over Pacific Beach toward the bay and coastline' },
       { src: '/images/adu/web/adu-13-exterior.webp', alt: 'Street view of the building, with the upstairs unit above the driveway' },
     ],
-    amenities: [],
+    amenities: [
+      {
+        group: 'Kitchen',
+        icon: 'kitchen',
+        items: [
+          { name: 'Refrigerator' },
+          { name: 'Coffee maker' },
+        ],
+      },
+      {
+        group: 'Bathroom',
+        icon: 'bathroom',
+        items: [
+          { name: 'Hot water' },
+          { name: 'Hair dryer' },
+          { name: 'Essentials', detail: 'Towels, bed sheets, soap, shampoo and toilet paper' },
+        ],
+      },
+      {
+        group: 'Bedroom',
+        icon: 'bedroom',
+        items: [
+          { name: 'Bed linens' },
+          { name: 'Extra pillows and blankets' },
+          { name: 'Room-darkening shades' },
+          { name: 'Clothing storage' },
+          { name: 'Hangers' },
+          { name: 'Iron' },
+        ],
+      },
+      {
+        group: 'Comfort and leisure',
+        icon: 'comfort',
+        items: [
+          { name: 'Beach access' },
+          { name: 'Wifi' },
+          { name: 'TV' },
+          { name: 'Air conditioning' },
+          { name: 'Heating' },
+        ],
+      },
+      {
+        group: 'Parking and workspace',
+        icon: 'parking',
+        items: [
+          { name: 'Free parking on premises' },
+          { name: 'Dedicated workspace', detail: 'Desk or table with a power source' },
+        ],
+      },
+      {
+        group: 'Safety',
+        icon: 'safety',
+        items: [
+          { name: 'Smoke alarm' },
+          { name: 'Carbon monoxide alarm' },
+        ],
+      },
+    ],
     maxGuests: null,
     airbnbUrl: 'https://www.airbnb.com/rooms/1846656716614234236',
   },

@@ -104,6 +104,13 @@ a:hover { color: var(--accent-hover); }
 .gallery__thumb[aria-current='true'] { outline: 3px solid var(--accent); outline-offset: 1px; }
 .gallery__thumb:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
 
+.amenities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.25rem 2rem; }
+.amenities__group { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.amenities h3 { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; font-size: 1.1rem; }
+.amenities svg { flex: none; color: var(--accent); }
+.amenities ul { display: grid; gap: 0.4rem; margin: 0; padding: 0 0 0 calc(24px + 0.6rem); list-style: none; }
+.amenities li span { display: block; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+
 .location { margin-top: 3.5rem; }
 .map { display: block; width: 100%; height: clamp(300px, 50vh, 450px); margin-bottom: 0.75rem; border: 0; border-radius: var(--radius); background: var(--wash); }
 

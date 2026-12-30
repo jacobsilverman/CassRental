@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import Amenities from '../components/Amenities.jsx'
 import Gallery from '../components/Gallery.jsx'
 import LocationMap from '../components/LocationMap.jsx'
 import { getProperty, roomSummary } from '../data/properties.js'
@@ -26,12 +27,7 @@ export default function Property() {
         </div>
       </section>
       <Gallery key={slug} images={images} name={name} />
-      {amenities.length > 0 && (
-        <section>
-          <h2>What’s included</h2>
-          <ul>{amenities.map((a) => <li key={a}>{a}</li>)}</ul>
-        </section>
-      )}
+      {amenities.length > 0 && <Amenities groups={amenities} />}
       <LocationMap />
     </>
   )
