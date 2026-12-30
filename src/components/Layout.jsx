@@ -17,7 +17,12 @@ export default function Layout() {
     <>
       <header className="site-header">
         <div className="container site-header__row">
-          <Link to="/" className="brand">{site.name}</Link>
+          <Link to="/" className="brand">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6" />
+            </svg>
+            {site.name}
+          </Link>
           <nav aria-label="Main">
             {properties.map((p) => (
               <NavLink key={p.slug} to={`/stays/${p.slug}`}>{p.name}</NavLink>

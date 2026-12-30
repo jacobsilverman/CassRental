@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import Amenities from '../components/Amenities.jsx'
+import CheckoutSteps from '../components/CheckoutSteps.jsx'
 import Gallery from '../components/Gallery.jsx'
+import HouseRules from '../components/HouseRules.jsx'
 import LocationMap from '../components/LocationMap.jsx'
 import { getProperty, roomSummary } from '../data/properties.js'
 import { site } from '../data/site.js'
@@ -28,6 +30,8 @@ export default function Property() {
       </section>
       <Gallery key={slug} images={images} name={name} />
       {amenities.length > 0 && <Amenities groups={amenities} />}
+      <HouseRules maxGuests={maxGuests} />
+      <CheckoutSteps slug={slug} />
       <LocationMap />
     </>
   )

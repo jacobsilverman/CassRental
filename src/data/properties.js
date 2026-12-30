@@ -4,7 +4,7 @@
 //   images:     add { src: '/images/main/web/name.webp', alt: '...' }; the first is the cover photo
 //   amenities:  groups of { name, detail }, where detail is optional; copy the main house's layout.
 //               icon is one of the names in components/Amenities.jsx
-//   maxGuests:  a number; also caps the guest field on the calendar page
+//   maxGuests:  a number; shown on the page and in the house rules, and caps the booking form
 //   airbnbUrl:  the listing's full Airbnb link
 export const properties = [
   {
@@ -96,7 +96,7 @@ export const properties = [
         ],
       },
     ],
-    maxGuests: null,
+    maxGuests: 8,
     airbnbUrl: 'https://www.airbnb.com/rooms/1810336492352292259',
   },
   {
@@ -178,9 +178,33 @@ export const properties = [
         ],
       },
     ],
-    maxGuests: null,
+    maxGuests: 3,
     airbnbUrl: 'https://www.airbnb.com/rooms/1846656716614234236',
   },
+]
+
+// Apply to both rentals. The guest limit is added from each rental's maxGuests.
+export const houseRules = [
+  { name: 'No additional guests', detail: 'During the stay', icon: 'visitors' },
+  { name: 'No pets', icon: 'pets' },
+  { name: 'No smoking', detail: 'Includes vaping and e-cigarettes', icon: 'smoking' },
+  { name: 'No events', icon: 'events' },
+  { name: 'Lock up at checkout', icon: 'lock' },
+]
+
+// Shown in this order and numbered automatically. `only` limits a step to one rental.
+export const checkoutSteps = [
+  { name: 'Kitchen', detail: 'Dispose of any leftover food.' },
+  {
+    name: 'Trash',
+    detail: 'Take trash and recycling to the appropriate outdoor bins. Please make sure no food or trash is left inside the property.',
+  },
+  {
+    name: 'Towels and linens',
+    detail: 'Gather used towels, washcloths and bath mats. Place used towels and linens in the laundry room.',
+    only: 'main-house',
+  },
+  { name: 'Final walkthrough', detail: 'Turn off all lights and appliances. Turn off the air conditioning. Close all windows.' },
 ]
 
 export const getProperty = (slug) => properties.find((p) => p.slug === slug)

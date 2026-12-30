@@ -53,7 +53,7 @@ a:hover { color: var(--accent-hover); }
 .site-header__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.1rem; }
 .site-header a { color: #fff; text-decoration: none; }
 .site-header :focus-visible { outline-color: #fff; }
-.site-header .brand { font-weight: 700; font-size: 1.25rem; }
+.site-header .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.25rem; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; }
 .site-header nav a { padding-block: 0.4rem; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
 .site-header nav a:hover, .site-header nav a.active { text-decoration: underline; }
@@ -110,6 +110,18 @@ a:hover { color: var(--accent-hover); }
 .amenities svg { flex: none; color: var(--accent); }
 .amenities ul { display: grid; gap: 0.4rem; margin: 0; padding: 0 0 0 calc(24px + 0.6rem); list-style: none; }
 .amenities li span { display: block; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+
+.house-rules { margin-top: 3.5rem; }
+.house-rules ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem 2rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+.house-rules li { display: flex; gap: 0.6rem; }
+.house-rules svg { flex: none; color: var(--accent); }
+.house-rules li span { display: block; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+
+.checkout { margin-top: 3.5rem; }
+.checkout ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.75rem 2rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); list-style: none; counter-reset: step; }
+.checkout li { counter-increment: step; }
+.checkout h3 { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; font-size: 1.1rem; }
+.checkout h3::before { content: counter(step); flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; font-size: 0.95rem; color: var(--on-accent); background: var(--accent); border-radius: 50%; }
 
 .location { margin-top: 3.5rem; }
 .map { display: block; width: 100%; height: clamp(300px, 50vh, 450px); margin-bottom: 0.75rem; border: 0; border-radius: var(--radius); background: var(--wash); }
