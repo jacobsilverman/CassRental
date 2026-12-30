@@ -49,7 +49,7 @@ export default function Account() {
       <title>{`Your account | ${site.name}`}</title>
       <section className="intro">
         <h1>Your stays</h1>
-        <p>Signed in as {user.email ?? user.phoneNumber}</p>
+        <p>Signed in as {[user.displayName, user.email ?? user.phoneNumber].filter(Boolean).join(', ')}</p>
       </section>
       {error && <p role="alert" className="error">{error}</p>}
       {!stays && !error && <p role="status">Loading your stays…</p>}

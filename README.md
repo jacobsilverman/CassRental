@@ -54,6 +54,8 @@ Signing in is optional. Anyone can book by confirming their email; an account al
 npx -y firebase-tools@latest apps:sdkconfig WEB --project cassrental-c5e33
 ```
 
+New accounts need a name and a strong password, entered twice. The form checks the password, but only Firebase can enforce it, including for password resets. In the Firebase console, open Authentication > Settings > Password policy, choose "Require enforcement", and turn on uppercase, lowercase, numeric and special characters with a minimum length of 8.
+
 ## Street address
 
 The map on the home and property pages pins the exact address, set by `mapLocation` in `src/data/site.js`. Change it to `'Pacific Beach, San Diego, CA'` to show only the neighborhood.

@@ -6,9 +6,11 @@ import {
   signInWithEmailAndPassword,
   signInWithPhoneNumber,
   signInWithPopup,
+  updateProfile,
 } from 'firebase/auth'
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
+import CreateAccountForm from '../components/CreateAccountForm.jsx'
 import { site } from '../data/site.js'
 import { authErrorMessage, useAuth } from '../lib/auth.js'
 import { auth } from '../lib/firebase.js'
@@ -37,7 +39,8 @@ export default function SignIn() {
 
   useEffect(() => () => recaptcha.current?.clear(), [])
 
-  if (user) return <Navigate to={safePath(params.get('next'))} replace />
+  // A new account is signed in before its name is saved, so wait for that too.
+  if (user && !busy) return <Navigate to={safePath(params.get('next'))} replace />
 
   async function run(task) {
     setBusy(true)
@@ -60,8 +63,15 @@ export default function SignIn() {
   function handleEmail(event) {
     event.preventDefault()
     const password = new FormData(event.currentTarget).get('password')
-    const submit = mode === 'create' ? createUserWithEmailAndPassword : signInWithEmailAndPassword
-    run(() => submit(auth, email, password))
+    run(() => signInWithEmailAndPassword(auth, email, password))
+  }
+
+  function handleCreate({ name, password }) {
+    run(async () => {
+      const { user: created } = await createUserWithEmailAndPassword(auth, email, password)
+      // The account works without a name, so a failure here shouldn't look like a failed sign-up.
+      await updateProfile(created, { displayName: name }).catch(console.error)
+    })
   }
 
   function handleReset() {
@@ -94,7 +104,7 @@ export default function SignIn() {
 
   return (
     <div className="form-page sign-in">
-      <title>{`Sign in | ${site.name}`}</title>
+      <title>{`${creating ? 'Create an account' : 'Sign in'} | ${site.name}`}</title>
       <section className="intro">
         <h1>{creating ? 'Create an account' : 'Sign in'}</h1>
         <p>Optional. An account lets you see and cancel your stays.</p>
@@ -112,7 +122,16 @@ export default function SignIn() {
           </button>
           <p className="divider">or</p>
 
-          {mode !== 'phone' && (
+          {creating && (
+            <>
+              <CreateAccountForm email={email} onEmailChange={setEmail} busy={busy} onSubmit={handleCreate} />
+              <div className="sign-in__links sign-in__switch">
+                <button type="button" className="link-button" onClick={() => switchTo('sign-in')}>I already have an account</button>
+              </div>
+            </>
+          )}
+
+          {mode === 'sign-in' && (
             <form className="form" onSubmit={handleEmail}>
               <label className="wide">
                 Email
@@ -120,16 +139,14 @@ export default function SignIn() {
               </label>
               <label className="wide">
                 Password
-                <input type="password" name="password" required minLength={creating ? 6 : undefined} autoComplete={creating ? 'new-password' : 'current-password'} />
+                <input type="password" name="password" required autoComplete="current-password" />
               </label>
               <div className="wide">
-                <button className="button" disabled={busy}>{creating ? 'Create account' : 'Sign in'}</button>
+                <button className="button" disabled={busy}>Sign in</button>
               </div>
               <div className="wide sign-in__links">
-                <button type="button" className="link-button" onClick={() => switchTo(creating ? 'sign-in' : 'create')}>
-                  {creating ? 'I already have an account' : 'Create an account'}
-                </button>
-                {!creating && <button type="button" className="link-button" disabled={busy} onClick={handleReset}>Forgot password?</button>}
+                <button type="button" className="link-button" onClick={() => switchTo('create')}>Create an account</button>
+                <button type="button" className="link-button" disabled={busy} onClick={handleReset}>Forgot password?</button>
               </div>
             </form>
           )}

@@ -10,7 +10,7 @@ const MESSAGES = {
   'auth/wrong-password': 'That email and password don’t match an account.',
   'auth/invalid-email': 'Enter a valid email address.',
   'auth/email-already-in-use': 'There’s already an account with that email. Sign in instead.',
-  'auth/weak-password': 'Use a stronger password, with at least 6 characters.',
+  'auth/weak-password': 'Use a stronger password.',
   'auth/password-does-not-meet-requirements': 'Use a stronger password.',
   'auth/too-many-requests': 'Too many tries. Please wait a few minutes.',
   'auth/network-request-failed': 'We can’t connect right now. Check your internet connection.',
