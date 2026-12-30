@@ -1,6 +1,5 @@
 import {
   GoogleAuthProvider,
-  RecaptchaVerifier,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -8,23 +7,16 @@ import {
   signInWithPopup,
   updateProfile,
 } from 'firebase/auth'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import CreateAccountForm from '../components/CreateAccountForm.jsx'
 import { site } from '../data/site.js'
-import { authErrorMessage, useAuth } from '../lib/auth.js'
+import { authErrorMessage, toInternational, useAuth, useRecaptcha } from '../lib/auth.js'
 import { auth } from '../lib/firebase.js'
 import './sign-in.css'
 
 // Only paths on this site, so a crafted link can't send people elsewhere.
 const safePath = (path) => (/^\/(?![/\\])/.test(path ?? '') ? path : '/account')
-
-// US numbers can be typed without a country code.
-function toInternational(phone) {
-  const digits = phone.replace(/\D/g, '')
-  if (phone.trim().startsWith('+')) return `+${digits}`
-  return digits.length === 11 && digits.startsWith('1') ? `+${digits}` : `+1${digits}`
-}
 
 export default function SignIn() {
   const { user, loading } = useAuth()
@@ -34,10 +26,7 @@ export default function SignIn() {
   const [code, setCode] = useState(null) // set once a text message is on its way
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState(null)
-  const recaptchaBox = useRef(null)
-  const recaptcha = useRef(null)
-
-  useEffect(() => () => recaptcha.current?.clear(), [])
+  const { box, verifier } = useRecaptcha()
 
   // A new account is signed in before its name is saved, so wait for that too.
   if (user && !busy) return <Navigate to={safePath(params.get('next'))} replace />
@@ -85,13 +74,7 @@ export default function SignIn() {
   function handlePhone(event) {
     event.preventDefault()
     const phone = toInternational(new FormData(event.currentTarget).get('phone'))
-    run(async () => {
-      // reCAPTCHA can be used once per element, so each try gets a new one.
-      recaptcha.current?.clear()
-      const element = recaptchaBox.current.appendChild(document.createElement('div'))
-      recaptcha.current = new RecaptchaVerifier(auth, element, { size: 'invisible' })
-      setCode(await signInWithPhoneNumber(auth, phone, recaptcha.current))
-    })
+    run(async () => setCode(await signInWithPhoneNumber(auth, phone, verifier())))
   }
 
   function handleCode(event) {
@@ -180,7 +163,7 @@ export default function SignIn() {
           )}
         </>
       )}
-      <div ref={recaptchaBox} />
+      <div ref={box} />
       <div role="status">{message && <p className={message.ok ? 'form-note' : 'error'}>{message.text}</p>}</div>
     </div>
   )

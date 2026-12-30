@@ -76,6 +76,8 @@ a:hover { color: var(--accent-hover); }
 
 .intro { display: grid; gap: 1rem; margin-bottom: 3rem; }
 .rooms { color: var(--muted); }
+.license { font-size: 0.9rem; color: var(--muted); }
+.form .license { margin-top: 1rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 
 .button { display: inline-block; font: inherit; font-weight: 600; color: var(--on-accent); background: var(--accent); border: 0; border-radius: var(--radius); padding: 0.7rem 1.3rem; text-decoration: none; cursor: pointer; }
@@ -89,7 +91,12 @@ a:hover { color: var(--accent-hover); }
 .photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
 .photo--empty { display: grid; place-items: center; padding: 1rem; background: var(--wash); color: var(--muted); }
 /* Width is capped so the large photo and its thumbnails fit on screen together. */
-.gallery { max-width: max(300px, 112vh); margin: 0 auto 3rem; }
+.gallery, .intro--stay { max-width: max(300px, 112vh); margin: 0 auto 3rem; }
+.intro--stay p { max-width: none; }
+.intro--stay .actions { gap: 1rem; margin-block: 0.75rem; }
+.intro--stay .button { font-size: 1.2rem; padding: 0.9rem 1.9rem; text-align: center; }
+.button--secondary, .button--secondary:hover { color: var(--accent); background: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.button--secondary:hover { background: var(--wash); }
 .gallery .photo { aspect-ratio: 8 / 5; }
 .gallery__main { position: relative; touch-action: pan-y pinch-zoom; }
 .gallery__arrow { position: absolute; top: calc(50% - 22px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #18282c; background: rgb(255 255 255 / 0.9); border: 0; border-radius: 50%; cursor: pointer; }
@@ -140,6 +147,16 @@ a:hover { color: var(--accent-hover); }
 .form-page .button { width: 100%; }
 .form-page .form-note { margin-top: 0.75rem; }
 .form-page .contact-direct { margin-top: 2rem; }
+
+.confirm { width: min(500px, 100% - 2rem); padding: 1.75rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.confirm::backdrop { background: rgb(0 0 0 / 0.5); }
+.confirm h2 { text-align: center; }
+.confirm dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.35rem 1.25rem; margin: 0 0 1.25rem; }
+.confirm dt { color: var(--muted); }
+.confirm dd { margin: 0; overflow-wrap: anywhere; }
+/* Going back is always on the left and continuing on the right. */
+.confirm__actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1.5rem; }
+.confirm .button { width: auto; padding-inline: clamp(0.75rem, 4vw, 1.3rem); }
 .contact-direct a { white-space: nowrap; }
 
 /* Leave room for the account and theme buttons once the page is too narrow for them to sit outside the content. */

@@ -44,14 +44,6 @@
 .schedule .form input:disabled { opacity: 0.5; }
 .notice { margin-top: 1.5rem; padding: 0.9rem 1.2rem; background: var(--wash); border-radius: var(--radius); }
 
-.confirm { width: min(500px, 100% - 2rem); padding: 1.75rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
-.confirm::backdrop { background: rgb(0 0 0 / 0.5); }
-.confirm h2 { text-align: center; }
-.confirm dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.35rem 1.25rem; margin: 0 0 1.25rem; }
-.confirm dt { color: var(--muted); }
-.confirm dd { margin: 0; overflow-wrap: anywhere; }
-.confirm__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.5rem; }
-
 @media (max-width: 600px) {
   .react-calendar { padding: 0.4rem; }
   .react-calendar .react-calendar__tile { min-height: 54px; border-width: 1px; }

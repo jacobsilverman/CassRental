@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
 import { Link, useSearchParams } from 'react-router-dom'
+import LicenseNumbers from '../components/LicenseNumbers.jsx'
 import { getProperty, properties, roomSummary } from '../data/properties.js'
 import { site } from '../data/site.js'
 import { useAuth } from '../lib/auth.js'
@@ -218,6 +219,7 @@ export default function BookingCalendar() {
             </label>
             <div className="wide">
               <button className="button">Request to book</button>
+              <LicenseNumbers className="license" />
             </div>
           </form>
         </>
@@ -245,8 +247,8 @@ export default function BookingCalendar() {
             : 'We’ll email you a link to confirm your request. Your stay is booked once we approve it.'}
         </p>
         <div className="confirm__actions">
+          <button type="button" className="button button--secondary" onClick={() => dialog.current.close()} disabled={sending}>Go back</button>
           <button type="button" className="button" onClick={handleConfirm} disabled={sending}>{sending ? 'Sending…' : 'Send request'}</button>
-          <button type="button" className="link-button" onClick={() => dialog.current.close()} disabled={sending}>Go back</button>
         </div>
       </dialog>
     </div>

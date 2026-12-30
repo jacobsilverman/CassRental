@@ -17,3 +17,15 @@
 .stays li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .form-page .stays p { margin: 0; text-align: left; }
 .account__sign-out { text-align: center; }
+
+.account__section { margin-bottom: 3rem; }
+.details { margin: 0 0 1rem; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.details > li { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+.details > li > div { min-width: 0; }
+.details > li > div > p { margin: 0; text-align: left; overflow-wrap: anywhere; }
+.details .form { flex: 1; min-width: 0; padding-block: 0.5rem; }
+.form-page .details .button { width: auto; }
+.form-page .account__empty { margin: 0 0 2.5rem; text-align: left; }
+.account__note { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+.form-page p.account__note { margin: 0; text-align: left; }
+.form-page p.account__saved { margin: 0 0 1rem; padding: 0.75rem 1rem; max-width: none; text-align: left; overflow-wrap: anywhere; background: var(--wash); border-radius: var(--radius); }

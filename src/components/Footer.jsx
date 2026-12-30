@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { properties, roomSummary } from '../data/properties.js'
 import { site } from '../data/site.js'
+import LicenseNumbers from './LicenseNumbers.jsx'
 
 export default function Footer() {
   const { manager } = site
@@ -54,7 +55,7 @@ export default function Footer() {
       </div>
       <div className="site-footer__legal">
         <p>© {new Date().getFullYear()} {site.name}</p>
-        {site.licenseNumber && <p>San Diego short-term rental license {site.licenseNumber}</p>}
+        <LicenseNumbers />
       </div>
     </footer>
   )

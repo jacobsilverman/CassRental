@@ -1,8 +1,32 @@
-import { createContext, useContext } from 'react'
+import { RecaptchaVerifier } from 'firebase/auth'
+import { createContext, useContext, useEffect, useRef } from 'react'
+import { auth } from './firebase.js'
 
 // { user, loading }: `user` is the signed-in Firebase user, or null.
 export const AuthContext = createContext({ user: null, loading: true })
 export const useAuth = () => useContext(AuthContext)
+
+// US numbers can be typed without a country code.
+export function toInternational(phone) {
+  const digits = phone.replace(/\D/g, '')
+  if (phone.trim().startsWith('+')) return `+${digits}`
+  return digits.length === 11 && digits.startsWith('1') ? `+${digits}` : `+1${digits}`
+}
+
+/** The check Firebase needs before it sends a text. Put `box` on an empty div, and call `verifier()` for each text. */
+export function useRecaptcha() {
+  const box = useRef(null)
+  const current = useRef(null)
+  useEffect(() => () => current.current?.clear(), [])
+
+  function verifier() {
+    // reCAPTCHA can be used once per element, so each try gets a new one.
+    current.current?.clear()
+    current.current = new RecaptchaVerifier(auth, box.current.appendChild(document.createElement('div')), { size: 'invisible' })
+    return current.current
+  }
+  return { box, verifier }
+}
 
 const MESSAGES = {
   'auth/invalid-credential': 'That email and password don’t match an account.',
@@ -19,12 +43,15 @@ const MESSAGES = {
   'auth/invalid-phone-number': 'Enter a valid phone number, with the country code if it isn’t a US number.',
   'auth/invalid-verification-code': 'That code isn’t right. Check the text message and try again.',
   'auth/code-expired': 'That code has expired. Request a new one.',
+  'auth/requires-recent-login': 'For your security, sign out and back in, then make this change.',
+  'auth/credential-already-in-use': 'That phone number belongs to another account.',
   'auth/operation-not-allowed': 'This way of signing in isn’t available yet. Please try another.',
 }
 
-export function authErrorMessage(error) {
+/** `messages` replaces some of the wording above. Its `other` is for errors that aren't listed. */
+export function authErrorMessage(error, messages = {}) {
   // Closing the Google window isn't an error worth showing.
   if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error.code)) return null
   console.error(error)
-  return MESSAGES[error.code] ?? 'We couldn’t sign you in. Please try again.'
+  return messages[error.code] ?? MESSAGES[error.code] ?? messages.other ?? 'We couldn’t sign you in. Please try again.'
 }

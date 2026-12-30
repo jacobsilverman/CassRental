@@ -54,6 +54,8 @@ Signing in is optional. Anyone can book by confirming their email; an account al
 npx -y firebase-tools@latest apps:sdkconfig WEB --project cassrental-c5e33
 ```
 
+On the account page, guests can see and change their name, email, phone number and password. A new email takes effect once they open the link Firebase sends to it, and a new phone number needs a code by text, so phone sign-in must be turned on.
+
 New accounts need a name and a strong password, entered twice. The form checks the password, but only Firebase can enforce it, including for password resets. In the Firebase console, open Authentication > Settings > Password policy, choose "Require enforcement", and turn on uppercase, lowercase, numeric and special characters with a minimum length of 8.
 
 ## Street address

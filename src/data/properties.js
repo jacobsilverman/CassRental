@@ -3,6 +3,9 @@
 //   id:    what the booking server calls it. Saved with every booking, so don't change it.
 //   slug:  used in the page address, /stays/slug
 //
+//   summary:      one line for the home page
+//   description:  the paragraph at the top of the property page
+//
 // To finish a listing:
 //   images:     add { src: '/images/main/web/name.webp', alt: '...' }; the first is the cover photo
 //   amenities:  groups of { name, detail }, where detail is optional; copy the main house's layout.
@@ -16,7 +19,9 @@ export const properties = [
     name: 'Main House',
     bedrooms: 3,
     bathrooms: 2,
-    summary: 'Three bedrooms and two baths, with room for a family or a group.',
+    summary: 'A large living room, full kitchen and three bedrooms, with access to a turf backyard and covered patio.',
+    description:
+      'The living room has a vaulted ceiling, a large sectional, two recliners and a TV. It opens to a full kitchen with granite counters, and there’s a dining table by the front window. One bedroom has its own bathroom with a walk-in shower, another has two twin daybeds, and the third has an iron-frame bed. Outside, there’s a front yard, a turf backyard and a covered brick patio. The yards are open to guests of both houses.',
     images: [
       { src: '/images/main/web/main-house-01-living-room-1.webp', alt: 'Living room with a sectional sofa, two recliners and a vaulted ceiling, open to the kitchen' },
       { src: '/images/main/web/main-house-02-living-room-2.webp', alt: 'Living room and dining table beside the front door' },
@@ -87,7 +92,7 @@ export const properties = [
         group: 'Parking and workspace',
         icon: 'parking',
         items: [
-          { name: 'Free parking on premises' },
+          { name: 'Free parking on premises', detail: 'The garage isn’t available' },
           { name: 'Dedicated workspace', detail: 'Desk or table with a power source' },
         ],
       },
@@ -109,7 +114,9 @@ export const properties = [
     name: 'Guest House',
     bedrooms: 1,
     bathrooms: 1,
-    summary: 'A one-bedroom, one-bath place of your own, sized for one or two.',
+    summary: 'A second-floor one-bedroom with a big sectional, a kitchen counter to eat at and room for up to three.',
+    description:
+      'On the second floor, above the garage, the guest house has vaulted ceilings and a wide arched window in the living room, with a large sectional and a TV. The living room opens to a kitchen area with stone counters and three stools. The bedroom has a dresser and a double-door closet, and the bathroom has a tiled walk-in shower. The front yard and backyard are open to guests of both houses.',
     images: [
       { src: '/images/adu/web/adu-01-living-room-1.webp', alt: 'Living room with a gray sectional sofa, large window and TV' },
       { src: '/images/adu/web/adu-02-living-room-2.webp', alt: 'Living room with a light blue wall, looking toward the hallway' },
@@ -170,7 +177,7 @@ export const properties = [
         group: 'Parking and workspace',
         icon: 'parking',
         items: [
-          { name: 'Free parking on premises' },
+          { name: 'Free parking on premises', detail: 'The garage isn’t available' },
           { name: 'Dedicated workspace', detail: 'Desk or table with a power source' },
         ],
       },
