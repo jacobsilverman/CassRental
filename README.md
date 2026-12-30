@@ -1,6 +1,6 @@
 # CassRental
 
-The website for managing and marketing the Cass Street Stays rentals in Pacific Beach, San Diego: the main house (3 bed, 2 bath) and the ADU (1 bed, 1 bath). Built with React, Vite and React Router.
+The website for managing and marketing the Cass Street Stays rentals in Pacific Beach, San Diego: the main house (3 bed, 2 bath) and the guest house (1 bed, 1 bath). Built with React, Vite and React Router.
 
 ## Run it
 
@@ -62,4 +62,4 @@ The footer shows only the neighborhood. To show the street address there too, se
 
 ## Deploying
 
-This is a single-page app, so the host must serve `index.html` for unknown paths. Otherwise, opening `/stays/adu` directly returns a 404.
+This is a single-page app, so the host must serve `index.html` for unknown paths. Otherwise, opening `/stays/guest-house` directly returns a 404.

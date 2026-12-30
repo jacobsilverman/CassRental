@@ -1,7 +1,7 @@
 import { checkoutSteps } from '../data/properties.js'
 
-export default function CheckoutSteps({ slug }) {
-  const steps = checkoutSteps.filter(({ only }) => !only || only === slug)
+export default function CheckoutSteps({ propertyId }) {
+  const steps = checkoutSteps.filter(({ only }) => !only || only === propertyId)
   return (
     <section className="checkout" aria-labelledby="checkout">
       <h2 id="checkout">Before you check out</h2>

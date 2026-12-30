@@ -1,5 +1,8 @@
 // Both rentals live here. Pages, navigation and the booking form read from this list.
 //
+//   id:    what the booking server calls it. Saved with every booking, so don't change it.
+//   slug:  used in the page address, /stays/slug
+//
 // To finish a listing:
 //   images:     add { src: '/images/main/web/name.webp', alt: '...' }; the first is the cover photo
 //   amenities:  groups of { name, detail }, where detail is optional; copy the main house's layout.
@@ -8,8 +11,9 @@
 //   airbnbUrl:  the listing's full Airbnb link
 export const properties = [
   {
+    id: 'main-house',
     slug: 'main-house',
-    name: 'The Main House',
+    name: 'Main House',
     bedrooms: 3,
     bathrooms: 2,
     summary: 'Three bedrooms and two baths, with room for a family or a group.',
@@ -100,8 +104,9 @@ export const properties = [
     airbnbUrl: 'https://www.airbnb.com/rooms/1810336492352292259',
   },
   {
-    slug: 'adu',
-    name: 'The ADU',
+    id: 'adu',
+    slug: 'guest-house',
+    name: 'Guest House',
     bedrooms: 1,
     bathrooms: 1,
     summary: 'A one-bedroom, one-bath place of your own, sized for one or two.',
@@ -207,7 +212,8 @@ export const checkoutSteps = [
   { name: 'Final walkthrough', detail: 'Turn off all lights and appliances. Turn off the air conditioning. Close all windows.' },
 ]
 
-export const getProperty = (slug) => properties.find((p) => p.slug === slug)
+// Also accepts the id, for saved bookings and for old links such as /stays/adu.
+export const getProperty = (key) => properties.find((p) => p.slug === key || p.id === key)
 
 export const roomSummary = ({ bedrooms, bathrooms }) =>
   `${bedrooms} ${bedrooms === 1 ? 'bed' : 'beds'}, ${bathrooms} ${bathrooms === 1 ? 'bath' : 'baths'}`

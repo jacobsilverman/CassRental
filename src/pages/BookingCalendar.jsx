@@ -52,7 +52,7 @@ export default function BookingCalendar() {
     load()
   }, [])
 
-  const taken = (reservations ?? []).filter((r) => r.property === property.slug)
+  const taken = (reservations ?? []).filter((r) => r.property === property.id)
   // The check-out day isn't counted: the next guest can arrive that day.
   const statusOf = (day) => {
     const matches = taken.filter((r) => r.start <= day && day < r.end)
@@ -86,7 +86,7 @@ export default function BookingCalendar() {
   async function handleConfirm() {
     setSending(true)
     try {
-      const { status } = await sendEmail({ ...form, property: property.slug })
+      const { status } = await sendEmail({ ...form, property: property.id })
       setResult({
         ok: true,
         message:

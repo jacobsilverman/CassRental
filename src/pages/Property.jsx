@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import Amenities from '../components/Amenities.jsx'
 import CheckoutSteps from '../components/CheckoutSteps.jsx'
 import Gallery from '../components/Gallery.jsx'
@@ -12,6 +12,7 @@ export default function Property() {
   const { slug } = useParams()
   const property = getProperty(slug)
   if (!property) return <NotFound />
+  if (property.slug !== slug) return <Navigate to={`/stays/${property.slug}`} replace />
 
   const { name, summary, images, amenities, maxGuests, airbnbUrl } = property
   return (
@@ -31,7 +32,7 @@ export default function Property() {
       <Gallery key={slug} images={images} name={name} />
       {amenities.length > 0 && <Amenities groups={amenities} />}
       <HouseRules maxGuests={maxGuests} />
-      <CheckoutSteps slug={slug} />
+      <CheckoutSteps propertyId={property.id} />
       <LocationMap />
     </>
   )
